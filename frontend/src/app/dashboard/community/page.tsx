@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
+import NextImage from 'next/image';
 import {
   Send,
   Heart,
@@ -13,7 +14,7 @@ import {
   XCircle,
   Loader2,
   Plus,
-  Image,
+  Image as ImageIcon,
   Video,
   X,
   ChevronDown,
@@ -102,11 +103,11 @@ function MediaGrid({ urls }: { urls: string[] }) {
   if (urls.length === 1) {
     const isVideo = urls[0].match(/\.(mp4|webm|ogg)$/i);
     return (
-      <div className="aspect-[4/3] max-h-80 w-full bg-gray-100 rounded-xl overflow-hidden">
+      <div className="aspect-[4/3] max-h-80 w-full bg-gray-100 rounded-xl overflow-hidden relative">
         {isVideo ? (
           <video src={urls[0]} className="w-full h-full object-cover" muted playsInline />
         ) : (
-          <img src={urls[0]} alt="" className="w-full h-full object-cover" />
+          <NextImage src={urls[0]} alt="Post media" fill className="object-cover" sizes="(max-width: 768px) 100vw, 400px" />
         )}
       </div>
     );
@@ -116,11 +117,11 @@ function MediaGrid({ urls }: { urls: string[] }) {
       {urls.slice(0, 6).map((url) => {
         const isVideo = url.match(/\.(mp4|webm|ogg)$/i);
         return (
-          <div key={url} className="aspect-square bg-gray-100">
+          <div key={url} className="aspect-square bg-gray-100 relative">
             {isVideo ? (
               <video src={url} className="w-full h-full object-cover" muted playsInline />
             ) : (
-              <img src={url} alt="" className="w-full h-full object-cover" />
+              <NextImage src={url} alt="Post media" fill className="object-cover" sizes="150px" />
             )}
           </div>
         );
@@ -367,7 +368,7 @@ export default function CommunityPage() {
     }
   };
 
-  const loadPosts = async () => {
+  const loadPosts = useCallback(async () => {
     setLoading(true);
     try {
       const [postsRes, latestRes, trendingRes] = await Promise.all([
@@ -390,7 +391,7 @@ export default function CommunityPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedCategory]);
 
   useEffect(() => {
     loadCategories();
@@ -398,7 +399,7 @@ export default function CommunityPage() {
 
   useEffect(() => {
     loadPosts();
-  }, [selectedCategory]);
+  }, [loadPosts]);
 
   const handleExpand = async (post: ForumPost) => {
     if (expandedId === post.id) {
@@ -612,17 +613,17 @@ export default function CommunityPage() {
                           disabled={uploading || isUploading}
                           className="flex items-center gap-2 text-gray-600 hover:text-primary-600 text-sm"
                         >
-                          {(uploading || isUploading) ? <Loader2 className="w-4 h-4 animate-spin" /> : <><Image className="w-4 h-4" /><Video className="w-4 h-4" /></>}
+                          {(uploading || isUploading) ? <Loader2 className="w-4 h-4 animate-spin" /> : <><ImageIcon className="w-4 h-4" /><Video className="w-4 h-4" /></>}
                           Add image or video
                         </button>
                         {mediaUrls.length > 0 && (
                           <div className="flex flex-wrap gap-2 mt-2">
                             {mediaUrls.map((url) => (
-                              <div key={url} className="relative group">
+                              <div key={url} className="relative group w-20 h-20">
                                 {isVideo(url) ? (
                                   <video src={url} className="w-20 h-20 object-cover rounded-lg" muted />
                                 ) : (
-                                  <img src={url} alt="" className="w-20 h-20 object-cover rounded-lg" />
+                                  <NextImage src={url} alt="Upload preview" width={80} height={80} className="w-20 h-20 object-cover rounded-lg" />
                                 )}
                                 <button type="button" onClick={() => removeMedia(url)} className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-red-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                                   <X className="w-3 h-3" />

@@ -274,7 +274,10 @@ export default function JournalPage() {
                           borderRadius: '8px',
                           fontSize: '12px',
                         }}
-                        formatter={(value: number) => [`${value} ${value === 1 ? 'entry' : 'entries'}`, 'Journal']}
+                        formatter={(value) => {
+                          const v = (value as number | undefined) ?? 0;
+                          return `${v} ${v === 1 ? 'entry' : 'entries'}`;
+                        }}
                         labelFormatter={(_, payload) => payload?.[0]?.payload?.day}
                       />
                       <Bar dataKey="count" fill="url(#journalBarGradient)" radius={[4, 4, 0, 0]} />

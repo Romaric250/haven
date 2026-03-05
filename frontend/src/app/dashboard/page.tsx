@@ -243,7 +243,7 @@ export default function DashboardPage() {
                           padding: '12px 16px',
                         }}
                         labelStyle={{ color: '#374151', fontWeight: 600, marginBottom: 4 }}
-                        formatter={(value: number) => [`${value}/5`, 'Mood']}
+                        formatter={(value) => [`${(value as number | undefined) ?? 0}/5`, 'Mood']}
                         labelFormatter={(label) => `Day: ${label}`}
                         cursor={{ stroke: '#a78bfa', strokeWidth: 1, strokeDasharray: '4 4' }}
                       />

@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter, useParams } from 'next/navigation';
 import {
   ArrowLeft,
@@ -164,7 +165,7 @@ export default function PostDetailPage() {
     return roots;
   })();
 
-  const loadPost = async () => {
+  const loadPost = useCallback(async () => {
     setLoading(true);
     try {
       const res = await forumApi.getPost(id);
@@ -176,11 +177,11 @@ export default function PostDetailPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
 
   useEffect(() => {
     if (id) loadPost();
-  }, [id]);
+  }, [id, loadPost]);
 
   useEffect(() => {
     const loadSidebar = async () => {
@@ -404,11 +405,11 @@ export default function PostDetailPage() {
                     {post.mediaUrls && post.mediaUrls.length > 0 && (
                       <div className={`mt-3 ${post.mediaUrls.length === 1 ? '' : 'grid gap-2 ' + (post.mediaUrls.length === 2 ? 'grid-cols-2' : 'grid-cols-3')}`}>
                         {post.mediaUrls.map((url) => (
-                          <div key={url} className={`rounded-xl overflow-hidden bg-gray-100 ${post.mediaUrls!.length === 1 ? 'max-w-md' : 'aspect-square'}`}>
+                          <div key={url} className={`rounded-xl overflow-hidden bg-gray-100 relative ${post.mediaUrls!.length === 1 ? 'max-w-md aspect-[4/3]' : 'aspect-square'}`}>
                             {url.match(/\.(mp4|webm|ogg|mov)$/i) ? (
                               <video src={url} className="w-full h-full object-cover max-h-72" controls />
                             ) : (
-                              <img src={url} alt="" className="w-full h-full object-cover max-h-72" />
+                              <Image src={url} alt="Post media" fill className="object-cover max-h-72" sizes="(max-width: 768px) 100vw, 400px" />
                             )}
                           </div>
                         ))}
