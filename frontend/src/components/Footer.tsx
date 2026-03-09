@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Brain, Twitter, Linkedin, Instagram, Mail } from 'lucide-react';
+import { Twitter, Linkedin, Instagram, Mail } from 'lucide-react';
 import NewsletterForm from './NewsletterForm';
 
 const footerLinks: Record<string, { name: string; href: string }[]> = {
@@ -53,13 +53,13 @@ export default function Footer() {
         <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
           {/* Brand column */}
           <div className="lg:col-span-2">
-            <Link href="/" className="flex items-center space-x-2 mb-5">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-secondary-600 rounded-xl flex items-center justify-center shadow-glow">
-                <Brain className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-xl font-bold text-white tracking-tight">
-                Fe<span className="text-primary-400">Mental</span>
-              </span>
+            <Link href="/" className="flex items-center mb-5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://g9kbtbs1bu.ufs.sh/f/woziFUfAWTFpDkWdGE9KexL2Qoyjz18lsWIHafiJEhqRT6U3"
+                alt="FeMental"
+                className="h-10 w-auto object-contain"
+              />
             </Link>
             <p className="text-white/50 mb-6 max-w-xs leading-relaxed text-sm">
               A hybrid digital-physical wellness ecosystem for university students in

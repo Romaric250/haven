@@ -2,7 +2,6 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import TrustedBy from '@/components/TrustedBy';
 import HowItWorks from '@/components/HowItWorks';
-import Stats from '@/components/Stats';
 import ProfessionalSupport from '@/components/ProfessionalSupport';
 import Team from '@/components/Team';
 import CTA from '@/components/CTA';
@@ -20,7 +19,6 @@ export default function Home() {
         <div id="features">
           <HowItWorks />
         </div>
-        <Stats />
         <div id="about">
           <ProfessionalSupport />
         </div>

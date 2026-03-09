@@ -448,11 +448,11 @@ export default function HavenPage() {
       {findOpen && (
         <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50" onClick={() => setFindOpen(false)}>
           <div
-            className="bg-white rounded-t-2xl sm:rounded-xl shadow-xl w-full sm:max-w-md max-h-[85vh] sm:max-h-[80vh] overflow-hidden pb-[env(safe-area-inset-bottom)]"
+            className="bg-white rounded-t-2xl sm:rounded-xl shadow-xl w-full sm:max-w-md lg:max-w-lg max-h-[85vh] sm:max-h-[80vh] overflow-hidden pb-[env(safe-area-inset-bottom)]"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between p-4 border-b border-gray-200">
-              <h3 className="font-semibold text-gray-900">Available online</h3>
+              <h3 className="font-semibold text-gray-900">Find Haven Pal</h3>
               <button onClick={() => setFindOpen(false)} className="p-2 hover:bg-gray-100 rounded-lg">
                 <X className="w-5 h-5" />
               </button>
@@ -463,7 +463,7 @@ export default function HavenPage() {
                   <Loader2 className="w-8 h-8 animate-spin text-primary-600" />
                 </div>
               ) : online.length === 0 ? (
-                <p className="text-gray-500 text-center py-8">No one online right now. Try again in a moment.</p>
+                <p className="text-gray-500 text-center py-8">No one available right now. Enable Haven Pal in settings and check back—others who have opted in will appear here when they&apos;re active.</p>
               ) : (
                 <div className="space-y-2">
                   {online.map((u) => (

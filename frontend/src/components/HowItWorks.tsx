@@ -79,7 +79,7 @@ export default function HowItWorks() {
                 </div>
 
                 {/* Icon */}
-                <div className={`w-14 h-14 ${iconBg} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                <div className={`w-14 h-14 ${iconBg} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-200`}>
                   <Icon className={`w-7 h-7 ${accent}`} />
                 </div>
 
@@ -87,7 +87,7 @@ export default function HowItWorks() {
                 <p className="text-white/60 leading-relaxed text-sm flex-1">{description}</p>
 
                 {/* Bottom gradient accent */}
-                <div className={`mt-6 h-0.5 w-12 rounded-full bg-gradient-to-r ${color} group-hover:w-full transition-all duration-500`} />
+                <div className={`mt-6 h-0.5 w-12 rounded-full bg-gradient-to-r ${color} group-hover:w-20 transition-all duration-300`} />
               </div>
             </div>
           ))}

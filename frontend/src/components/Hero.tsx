@@ -4,13 +4,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Play, CalendarClock, TrendingUp, Users } from 'lucide-react';
 
-const stats = [
-	{ value: '52+',  label: 'Universities'   },
-	{ value: '12k+', label: 'Active Students' },
-	{ value: '98%',  label: 'Satisfaction'   },
-	{ value: '4.9',  label: 'App Rating'     },
-];
-
 const avatars = [
 	'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=80&h=80&fit=crop&crop=face',
 	'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face',
@@ -43,19 +36,12 @@ export default function Hero() {
 				<div className="grid lg:grid-cols-2 gap-16 items-center">
 					{/* ── Left ── */}
 					<div className="space-y-8">
-						{/* Badge */}
-						<div className="inline-flex items-center bg-primary-500/15 border border-primary-500/25 rounded-full px-4 py-2 text-sm animate-pulse-glow">
-							<span className="text-primary-200 font-medium">
-								Trusted by 52+ Universities across Africa
-							</span>
-						</div>
-
 						{/* Headline */}
 						<h1 className="text-5xl md:text-6xl lg:text-[4.5rem] font-bold leading-[1.05] tracking-tight">
 							Mental Wellness
 							<br className="hidden sm:block" />
 							for{' '}
-							<span className="gradient-text animate-gradient bg-gradient-to-r from-primary-400 via-secondary-400 to-primary-300">
+							<span className="gradient-text bg-gradient-to-r from-primary-400 to-secondary-400">
 								Students
 							</span>
 							,{' '}
@@ -169,19 +155,6 @@ export default function Hero() {
 									</div>
 								</div>
 							</div>
-						</div>
-
-						{/* Stats row — below image card */}
-						<div className="grid grid-cols-4 gap-3 mt-4">
-							{stats.map(({ value, label }) => (
-								<div
-									key={label}
-									className="card-glass rounded-2xl py-4 text-center"
-								>
-									<span className="text-xl font-bold gradient-text block">{value}</span>
-									<p className="text-white/50 text-[11px] mt-0.5">{label}</p>
-								</div>
-							))}
 						</div>
 					</div>
 				</div>

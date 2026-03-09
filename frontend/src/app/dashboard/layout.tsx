@@ -3,13 +3,13 @@
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Brain, Smile, BookOpen, MessageCircle, Gamepad2, Settings, LogOut, Users2, Shield, Menu, X } from 'lucide-react';
+import { LayoutDashboard, Smile, BookOpen, MessageCircle, Gamepad2, Settings, LogOut, Users2, Shield, Menu, X } from 'lucide-react';
 import { getStoredUser } from '@/lib/auth';
 import { clearAuth } from '@/lib/auth';
 import { userApi } from '@/lib/api';
 
 const baseNavItems = [
-  { href: '/dashboard', icon: Brain, label: 'Home' },
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Home' },
   { href: '/dashboard/community', icon: Users2, label: 'Community' },
   { href: '/dashboard/mood', icon: Smile, label: 'Mood' },
   { href: '/dashboard/journal', icon: BookOpen, label: 'Journal' },
@@ -59,10 +59,12 @@ export default function DashboardLayout({
       <aside className="hidden lg:flex flex-col w-60 border-r border-gray-200 bg-white shadow-sm fixed left-0 top-0 bottom-0 z-30">
         <div className="p-5 border-b border-gray-100">
           <Link href="/dashboard" className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-secondary-600 rounded-xl flex items-center justify-center">
-              <Brain className="w-6 h-6 text-white" />
-            </div>
-            <span className="font-bold text-gray-900">Fe<span className="text-primary-600">Mental</span></span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://g9kbtbs1bu.ufs.sh/f/woziFUfAWTFpDkWdGE9KexL2Qoyjz18lsWIHafiJEhqRT6U3"
+              alt="FeMental"
+              className="h-10 w-auto object-contain"
+            />
           </Link>
         </div>
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
@@ -117,10 +119,12 @@ export default function DashboardLayout({
       >
         <div className="p-5 border-b border-gray-100 flex items-center justify-between">
           <Link href="/dashboard" className="flex items-center gap-3" onClick={() => setMobileMenuOpen(false)}>
-            <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-secondary-600 rounded-xl flex items-center justify-center">
-              <Brain className="w-6 h-6 text-white" />
-            </div>
-            <span className="font-bold text-gray-900">FeMental</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://g9kbtbs1bu.ufs.sh/f/woziFUfAWTFpDkWdGE9KexL2Qoyjz18lsWIHafiJEhqRT6U3"
+              alt="FeMental"
+              className="h-10 w-auto object-contain"
+            />
           </Link>
           <button onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-lg hover:bg-gray-100">
             <X className="w-5 h-5 text-gray-600" />
@@ -175,10 +179,12 @@ export default function DashboardLayout({
             <Menu className="w-6 h-6" />
           </button>
           <Link href="/dashboard" className="flex items-center gap-2">
-            <div className="w-9 h-9 bg-gradient-to-br from-primary-500 to-secondary-600 rounded-xl flex items-center justify-center">
-              <Brain className="w-5 h-5 text-white" />
-            </div>
-            <span className="font-bold text-gray-900">FeMental</span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://g9kbtbs1bu.ufs.sh/f/woziFUfAWTFpDkWdGE9KexL2Qoyjz18lsWIHafiJEhqRT6U3"
+              alt="FeMental"
+              className="h-9 w-auto object-contain"
+            />
           </Link>
           <button onClick={() => setLogoutModalOpen(true)} className="p-2 text-primary-600 hover:text-primary-700">
             <LogOut className="w-5 h-5" />

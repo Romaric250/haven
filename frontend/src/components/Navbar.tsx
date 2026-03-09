@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Brain, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen]     = useState(false);
@@ -64,12 +64,12 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <button onClick={() => scrollTo('home')} className="flex items-center space-x-2 group">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary-500 to-secondary-600 rounded-xl flex items-center justify-center shadow-glow group-hover:scale-110 transition-transform duration-300">
-                <Brain className="w-5 h-5 text-white" />
-              </div>
-              <span className="text-xl font-bold text-white tracking-tight">
-                Fe<span className="text-primary-400">Mental</span>
-              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://g9kbtbs1bu.ufs.sh/f/woziFUfAWTFpDkWdGE9KexL2Qoyjz18lsWIHafiJEhqRT6U3"
+                alt="FeMental"
+                className="h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+              />
             </button>
 
             {/* Desktop links */}

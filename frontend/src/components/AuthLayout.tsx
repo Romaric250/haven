@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Brain } from 'lucide-react';
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -34,14 +33,14 @@ export default function AuthLayout({
           {/* Brand mark */}
           <Link
             href="/"
-            className="absolute top-6 left-6 flex items-center space-x-2 z-10"
+            className="absolute top-6 left-6 z-10"
           >
-            <div className="w-9 h-9 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/30">
-              <Brain className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-white font-bold text-lg tracking-tight">
-              Fe<span className="text-primary-300">Mental</span>
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://g9kbtbs1bu.ufs.sh/f/woziFUfAWTFpDkWdGE9KexL2Qoyjz18lsWIHafiJEhqRT6U3"
+              alt="FeMental"
+              className="h-10 w-auto object-contain drop-shadow-lg"
+            />
           </Link>
 
           {/* Bottom quote */}

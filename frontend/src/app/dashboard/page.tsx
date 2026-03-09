@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Users2,
   Lightbulb,
+  Trophy,
 } from 'lucide-react';
 import {
   AreaChart,
@@ -35,7 +36,7 @@ function formatChartDate(dateStr: string) {
 
 export default function DashboardPage() {
   const router = useRouter();
-  const [user, setUser] = useState<{ firstName?: string; hasCompletedOnboarding?: boolean; role?: string } | null>(null);
+  const [user, setUser] = useState<{ firstName?: string; hasCompletedOnboarding?: boolean; role?: string; progressTokens?: number } | null>(null);
   const [loading, setLoading] = useState(true);
   const [trends, setTrends] = useState<{ date: string; average: number; count: number }[]>([]);
   const [insights, setInsights] = useState<{ weeklyAverage: number; entryCount: number; bySessionType: Record<string, number> } | null>(null);
@@ -160,13 +161,22 @@ export default function DashboardPage() {
             <h1 className="text-2xl font-bold text-gray-900 mb-1">Welcome back, {firstName}!</h1>
             <p className="text-gray-600">Your wellness dashboard. How can we support you today?</p>
           </div>
-          <Link
-            href="/dashboard/mood"
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary-600 text-white rounded-xl font-medium hover:bg-primary-700 transition-colors self-start"
-          >
-            <Smile className="w-5 h-5" />
-            Log New Mood
-          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/dashboard/games"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-medium border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors"
+            >
+              <Trophy className="w-5 h-5" />
+              <span>{user.progressTokens ?? 0} tokens</span>
+            </Link>
+            <Link
+              href="/dashboard/mood"
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-primary-600 text-white rounded-xl font-medium hover:bg-primary-700 transition-colors"
+            >
+              <Smile className="w-5 h-5" />
+              Log New Mood
+            </Link>
+          </div>
         </div>
 
         {/* Graphs first */}
@@ -243,7 +253,7 @@ export default function DashboardPage() {
                           padding: '12px 16px',
                         }}
                         labelStyle={{ color: '#374151', fontWeight: 600, marginBottom: 4 }}
-                        formatter={(value) => [`${(value as number | undefined) ?? 0}/5`, 'Mood']}
+                        formatter={(value: number | undefined) => [`${value ?? 0}/5`, 'Mood']}
                         labelFormatter={(label) => `Day: ${label}`}
                         cursor={{ stroke: '#a78bfa', strokeWidth: 1, strokeDasharray: '4 4' }}
                       />

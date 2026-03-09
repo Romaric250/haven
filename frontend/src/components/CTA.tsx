@@ -7,7 +7,7 @@ export default function CTA() {
       <div className="section-container">
         <div className="relative rounded-[2rem] overflow-hidden">
           {/* Animated gradient background */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary-600 via-secondary-600 to-primary-800 animate-gradient" />
+          <div className="absolute inset-0 bg-gradient-to-br from-primary-600 via-secondary-600 to-primary-800" />
 
           {/* Mesh overlay */}
           <div
@@ -49,14 +49,14 @@ export default function CTA() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
               <Link
                 href="/join"
-                className="group inline-flex items-center justify-center space-x-2 bg-white text-primary-700 hover:bg-white/95 font-bold px-8 py-4 rounded-full transition-all duration-300 hover:scale-105 shadow-xl"
+                className="group inline-flex items-center justify-center space-x-2 bg-white text-primary-700 hover:bg-white/95 font-bold px-8 py-4 rounded-full transition-transform duration-200 hover:scale-[1.02] shadow-xl"
               >
                 <span>Get Started Free</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-200" />
               </Link>
               <Link
                 href="/download"
-                className="inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border-2 border-white/30 text-white font-semibold px-8 py-4 rounded-full transition-all duration-300 hover:scale-105"
+                className="inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border-2 border-white/30 text-white font-semibold px-8 py-4 rounded-full transition-transform duration-200 hover:scale-[1.02]"
               >
                 <Smartphone className="w-4 h-4" />
                 <span>Download the App</span>

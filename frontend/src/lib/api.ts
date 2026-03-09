@@ -258,6 +258,51 @@ export const havenApi = {
     api<{ success: true }>('/haven/ping', { method: 'POST' }),
 };
 
+export interface Game {
+  id: string;
+  title: string;
+  description: string;
+  gameType: string;
+  thumbnailUrl: string;
+  playUrl: string;
+  duration: number;
+  tokenReward: number;
+  moodImpact: string;
+  difficulty: string;
+  tags: string[];
+}
+
+export interface GameProgress {
+  id: string;
+  gameId: string;
+  game?: { title: string; gameType: string };
+  timesPlayed: number;
+  lastPlayed?: string;
+  totalTimeSpent: number;
+  tokensEarned: number;
+}
+
+export const gameApi = {
+  getGames: (params?: { gameType?: string; difficulty?: string }) => {
+    const sp = new URLSearchParams();
+    if (params?.gameType) sp.set('gameType', params.gameType);
+    if (params?.difficulty) sp.set('difficulty', params.difficulty);
+    const q = sp.toString();
+    return api<{ success: true; data: Game[] }>(`/games${q ? `?${q}` : ''}`);
+  },
+  getGame: (id: string) => api<{ success: true; data: Game }>(`/games/${id}`),
+  getRecommended: (mood?: number) =>
+    api<{ success: true; data: Game[] }>(`/games/recommended${mood != null ? `?mood=${mood}` : ''}`),
+  getLeaderboard: () =>
+    api<{ success: true; data: { rank: number; tokens: number; anonymousId: string }[] }>('/games/leaderboard'),
+  recordPlay: (gameId: string, body?: { moodBefore?: number; moodAfter?: number; timeSpent?: number }) =>
+    api<{ success: true; data: GameProgress }>(`/games/${gameId}/play`, {
+      method: 'POST',
+      body: JSON.stringify(body ?? {}),
+    }),
+  getProgress: () => api<{ success: true; data: GameProgress[] }>('/games/progress'),
+};
+
 export interface JournalEntry {
   id: string;
   promptCategory: string;
